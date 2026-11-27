@@ -25,13 +25,13 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
 
       - name: Deploy on VPS
-        env:
-          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
-        run: >-
-          ssh -i ~/.ssh/deploy_key
-          -o IdentitiesOnly=yes
-          -o BatchMode=yes
-          -o StrictHostKeyChecking=yes
-          -o ConnectTimeout=15
-          "$DEPLOY_USER@$DEPLOY_HOST" deploy
+        run: |
+          set -euo pipefail
+          test -s "$HOME/.ssh/deploy_key" || { echo "DEPLOY_SSH_KEY is missing" >&2; exit 1; }
+          test -s "$HOME/.ssh/known_hosts" || { echo "DEPLOY_KNOWN_HOSTS is missing" >&2; exit 1; }
+          ssh -i "$HOME/.ssh/deploy_key" \
+            -o IdentitiesOnly=yes \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            root@62.181.53.102 deploy
