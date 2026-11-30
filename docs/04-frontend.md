@@ -7,8 +7,9 @@
 ```
 web/src/
   pages/
-    index.astro                   — главная (стили landing.css): позиционирование, «Тренировки со мной» (#so-mnoy: персональные, группа, ведение) + курсы, отзывы (ReviewsCarousel), обо мне, статьи, Telegram
-    coaching.astro                — «Личное ведение» (не legacy, стили landing.css) + форма заявки (#lead-form → POST /api/leads, source=coaching); legacy/index.html больше не используется
+    index.astro                   — главная (стили landing.css): позиционирование, «Тренировки со мной» (#so-mnoy: онлайн-ведение и персональные занятия, группа, корпоративные тренировки) + курсы, отзывы (ReviewsCarousel), обо мне, статьи, Telegram
+    trenirovki-so-mnoy.astro      — общая страница «Онлайн-ведение и персональные тренировки»: сравнение форматов и цен, отзывы, FAQ, запись в Telegram/Max или форма заявки (#lead-form → POST /api/leads, source=coaching)
+    coaching.astro, personal.astro — 301 на /trenirovki-so-mnoy; прежние адреса сохранены для старых ссылок
     courses/index.astro           — витрина курсов (карточки из GET /api/courses). Все курсы, включая бесплатный, ведут на /courses/<slug>
     start.astro                   — «Точка перемен» закрыта (2026-10-23): 301 на /personal. legacy/start.html больше не используется; услуга `start` в API осталась для старых заказов
     kurs-oplachen.astro           — страница после оплаты курса в один шаг (urlSuccess quick-checkout, `?course=<slug>`; Продамус добавляет `_payform_order_id`). Пока заказ не `paid` (webhook ещё не пришёл) – «Оплата прошла, открываем доступ» и опрос `GET /api/orders/{id}/status` каждые 3 с; через 45 с – «Подтверждение задерживается» с кнопкой в Телеграм, опрос продолжается. Когда `paid` и заказ оформлен в этом браузере (`can_enter`) – «Сейчас откроем уроки» и через 2,5 с переход на `/api/orders/{id}/enter` (вход без почты). Иначе – на какую почту ушло письмо с кнопкой входа и паролем (маска), кнопки «Войти по коду из письма» и «Войти с паролем»; залогиненному – «Перейти к урокам». noindex

@@ -15,7 +15,10 @@ export async function getNavCourses(): Promise<NavCourse[]> {
   try {
     const { status, data } = await apiJson<any[]>('/api/courses');
     if (status === 200 && Array.isArray(data)) {
-      const list = data.map((c) => ({
+      const list = data.filter((c) => {
+        const title = String(c.title || '').trim();
+        return !title.startsWith('Знакомство со здоровьем') && title !== 'Трансформация за 90 дней';
+      }).map((c) => ({
         // Все курсы, включая бесплатный, живут на /courses/<slug>.
         href: `/courses/${c.slug}`,
         title: String(c.title || ''),

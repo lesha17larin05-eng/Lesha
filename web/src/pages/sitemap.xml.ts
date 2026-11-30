@@ -12,8 +12,7 @@ type Entry = { path: string; changefreq: string; priority: string };
 
 const BASE: Entry[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/coaching', changefreq: 'weekly', priority: '0.9' },
-  { path: '/personal', changefreq: 'weekly', priority: '0.9' },
+  { path: '/trenirovki-so-mnoy', changefreq: 'weekly', priority: '0.9' },
   { path: '/gruppa', changefreq: 'weekly', priority: '0.9' },
   { path: '/office', changefreq: 'monthly', priority: '0.7' },
   { path: '/courses/myagkiy-start', changefreq: 'weekly', priority: '0.9' },
